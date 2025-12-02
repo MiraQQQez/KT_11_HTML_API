@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 API Демонстрация</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HTML5 API Демонстрация</h1>
+            <p class="subtitle">История браузера • Canvas Анимация • Web Workers</p>
+        </header>
+
+        <!-- Секция 1: История браузера -->
+        <section class="section" id="history-section">
+            <h2>📜 История браузера</h2>
+            <div class="content-box">
+                <div class="navigation-controls">
+                    <button id="btn-back" class="btn btn-primary" disabled>
+                        ← Назад
+                    </button>
+                    <button id="btn-forward" class="btn btn-primary" disabled>
+                        Вперед →
+                    </button>
+                </div>
+                <div class="page-navigation">
+                    <button class="page-btn" data-page="1">Страница 1</button>
+                    <button class="page-btn" data-page="2">Страница 2</button>
+                    <button class="page-btn" data-page="3">Страница 3</button>
+                    <button class="page-btn" data-page="4">Страница 4</button>
+                </div>
+                <div id="current-page" class="current-page">
+                    <h3>Добро пожаловать!</h3>
+                    <p>Выберите страницу для навигации</p>
+                </div>
+                <div class="status-message" id="history-status"></div>
+            </div>
+        </section>
+
+        <!-- Секция 2: Canvas Анимация -->
+        <section class="section" id="canvas-section">
+            <h2>🎨 Canvas Анимация</h2>
+            <div class="content-box">
+                <div class="canvas-controls">
+                    <button id="btn-start-animation" class="btn btn-success">
+                        ▶ Запустить анимацию
+                    </button>
+                    <button id="btn-stop-animation" class="btn btn-danger" disabled>
+                        ⏸ Остановить анимацию
+                    </button>
+                    <button id="btn-reset-animation" class="btn btn-secondary">
+                        🔄 Сбросить
+                    </button>
+                </div>
+                <div class="canvas-settings">
+                    <label>
+                        Количество объектов: <span id="objects-count">10</span>
+                        <input type="range" id="objects-slider" min="5" max="50" value="10">
+                    </label>
+                    <label>
+                        Скорость: <span id="speed-value">1</span>x
+                        <input type="range" id="speed-slider" min="0.5" max="3" step="0.5" value="1">
+                    </label>
+                </div>
+                <canvas id="animation-canvas" width="800" height="400"></canvas>
+                <div class="status-message" id="canvas-status">
+                    FPS: <span id="fps-counter">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция 3: Web Workers -->
+        <section class="section" id="worker-section">
+            <h2>⚙️ Web Workers</h2>
+            <div class="content-box">
+                <div class="worker-controls">
+                    <label>
+                        Вычислить числа Фибоначчи до:
+                        <input type="number" id="fibonacci-input" value="40" min="1" max="50">
+                    </label>
+                    <button id="btn-calculate" class="btn btn-primary">
+                        🚀 Вычислить (в фоне)
+                    </button>
+                    <button id="btn-calculate-main" class="btn btn-warning">
+                        ⚠️ Вычислить (основной поток)
+                    </button>
+                </div>
+                <div class="worker-info">
+                    <p><strong>Web Worker</strong> выполняет вычисления в фоновом потоке, не блокируя интерфейс.</p>
+                    <p>Попробуйте запустить анимацию и затем выполнить вычисления обоими способами!</p>
+                </div>
+                <div id="worker-result" class="result-box"></div>
+                <div class="status-message" id="worker-status"></div>
+                <div class="progress-bar" id="worker-progress" style="display: none;">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Подключение скриптов -->
+    <script src="js/classes/HistoryManager.js"></script>
+    <script src="js/classes/CanvasAnimator.js"></script>
+    <script src="js/classes/WorkerManager.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
